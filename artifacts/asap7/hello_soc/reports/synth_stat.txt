@@ -1,0 +1,67 @@
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz', decompressing using zlib.
+
+23. Printing statistics.
+
+=== hello_soc ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      727        -      727        - wires
+      763        -      763        - wire bits
+       24        -       24        - public wires
+       60        -       60        - public wire bits
+       13        -       13        - ports
+       49        -       49        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+      722  102.425      722  102.425 cells
+       21    1.837       21    1.837   AND2x2_ASAP7_75t_R
+       22    1.925       22    1.925   AND3x1_ASAP7_75t_R
+       15    1.531       15    1.531   AND4x1_ASAP7_75t_R
+        8    0.933        8    0.933   AND5x1_ASAP7_75t_R
+        1    0.292        1    0.292   AND5x2_ASAP7_75t_R
+        1    0.233        1    0.233   AO211x2_ASAP7_75t_R
+       34    2.974       34    2.974   AO21x1_ASAP7_75t_R
+        1    0.146        1    0.146   AO221x1_ASAP7_75t_R
+        2    0.262        2    0.262   AO22x1_ASAP7_75t_R
+        4    0.467        4    0.467   AO32x1_ASAP7_75t_R
+        6     1.05        6     1.05   AOI211x1_ASAP7_75t_R
+       38    4.432       38    4.432   AOI21x1_ASAP7_75t_R
+        2    0.408        2    0.408   AOI221x1_ASAP7_75t_R
+        1    0.146        1    0.146   AOI22x1_ASAP7_75t_R
+        1    0.262        1    0.262   BUFx12f_ASAP7_75t_R
+       33    2.406       33    2.406   BUFx2_ASAP7_75t_R
+        3    0.262        3    0.262   BUFx3_ASAP7_75t_R
+        2    0.292        2    0.292   BUFx6f_ASAP7_75t_R
+      117   44.352      117   44.352   DFFASRHQNx1_ASAP7_75t_R
+       11    1.443       11    1.443   HAxp5_ASAP7_75t_R
+       69    3.018       69    3.018   INVx1_ASAP7_75t_R
+       47    4.112       47    4.112   NAND2x1_ASAP7_75t_R
+        2    0.321        2    0.321   NAND3x1_ASAP7_75t_R
+       49    4.287       49    4.287   NOR2x1_ASAP7_75t_R
+        2    0.321        2    0.321   NOR3x1_ASAP7_75t_R
+       14    1.633       14    1.633   OA211x2_ASAP7_75t_R
+       54    5.511       54    5.511   OA21x2_ASAP7_75t_R
+        2    0.292        2    0.292   OA22x2_ASAP7_75t_R
+       37    4.316       37    4.316   OAI21x1_ASAP7_75t_R
+        9    1.312        9    1.312   OAI22x1_ASAP7_75t_R
+       16      1.4       16      1.4   OR2x2_ASAP7_75t_R
+       40    3.499       40    3.499   OR3x1_ASAP7_75t_R
+        1    0.131        1    0.131   OR3x4_ASAP7_75t_R
+       33    3.368       33    3.368   OR4x1_ASAP7_75t_R
+        1    0.117        1    0.117   OR4x2_ASAP7_75t_R
+       10    1.166       10    1.166   OR5x1_ASAP7_75t_R
+        1    0.044        1    0.044   TIEHIx1_ASAP7_75t_R
+       11    1.764       11    1.764   XNOR2x2_ASAP7_75t_R
+        1     0.16        1     0.16   XOR2x2_ASAP7_75t_R
+
+   Chip area for module '\hello_soc': 102.424500
+     of which used for sequential elements: 44.352360 (43.30%)
+

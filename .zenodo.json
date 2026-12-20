@@ -1,0 +1,46 @@
+{
+  "title": "Hello OS v2/v3 & HK-1: Fail-Closed Hardware Watchdog, URAM/Treeseracto Q4, Timing-Closed 7nm ASAP7 & 2nm GT2N GDSII, and Live T4 CUDA-Q Benchmarks",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "3.0.0",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Padilla, Axel",
+      "affiliation": "Radhika Chain Research"
+    }
+  ],
+  "description": "Unified hardware, physical-design, and hybrid quantum-classical preprint and artifact package for Hello OS v2/v3 and HK-1. Includes the 596-byte (v2) and 939-byte (v3) freestanding ARM Cortex-M4 kernels, AHB-Lite fail-closed watchdog SoC with Unified-RAM/Treeseracto Q4 108 KiB BRAM and 8x8 INT8 systolic array (19/19, 21/21, 13/13, and 65/65 Icarus Verilog checks), bit-exact HK-1 RTL/C parity (6,667 RTL checks, 74,944 parity vectors), post-closure OpenROAD RTL-to-GDSII physical implementations across predictive 7nm FinFET (ASAP7: hello_soc 1.014 GHz, hk1_top closed at +37.57 ps WNS / 509.57 MHz) and 2nm GAAFET+BSPDN (GT2N: hello_soc 3.066 GHz, hk1_top 1.3869 GHz / 2.28x die shrink, DRC=0, LEC=PASS), Colab GDSII maps, live Google Colab Tesla T4 (sm_75, CUDA 13.0) CUDA-Q 0.17.0 / Triton 3.8.0 / PyTorch HyperQ / native CUDA benchmarks, and both compiled preprint PDFs.",
+  "access_right": "open",
+  "license": "other-open",
+  "keywords": [
+    "Hello OS",
+    "HK-1",
+    "Hardware Watchdog",
+    "Fail-Closed Containment",
+    "ARM Cortex-M4",
+    "Treeseracto Q4",
+    "OpenROAD",
+    "ASAP7 7nm",
+    "GT2N 2nm GAAFET",
+    "BSPDN",
+    "GDSII",
+    "CUDA-Q",
+    "Triton",
+    "Hilbert-2D",
+    "Meru-Pingala",
+    "Radhika Chain"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/deliciosoradha/hello-os",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://radhikachain.xyz",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

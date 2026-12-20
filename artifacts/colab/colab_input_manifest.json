@@ -1,0 +1,64 @@
+{
+  "schema": "hello-os.colab-input-manifest.v1",
+  "bundle": "/tmp/hello_os_colab_bundle.tar.gz",
+  "bundle_bytes": 1503915,
+  "bundle_sha256": "05f6039d561afa900f4fbfc5d9c766019595087ddd495d565f46af0b35c4e2dd",
+  "files": {
+    "cudaq/meru_hilbert_quantum.py": {
+      "bytes": 56549,
+      "sha256": "b09bd0f3b773f935955a9f523fad402dcd93d35e036d4633b79c1e1099ff2a25"
+    },
+    "scripts/render_colab_maps.py": {
+      "bytes": 17589,
+      "sha256": "5fc2dca733180e398edfa2c8d2ad11a9cec19438b735fca6e6ef2796bc052302"
+    },
+    "artifacts/asap7/hello_soc/6_final.gds": {
+      "bytes": 1332846,
+      "sha256": "2e7dc0cdbfc366d3d485ae694c08e3a4a2bdd991dedd30d221ac5298656cff37"
+    },
+    "artifacts/asap7/hello_soc/6_report.json": {
+      "bytes": 3820,
+      "sha256": "e1f094b0a1469e7694ed607289e4201b91922a7786855f639ceadbe6da25782f"
+    },
+    "artifacts/asap7/hello_soc/5_2_route.json": {
+      "bytes": 1165,
+      "sha256": "ecabeb7a5be52c85979a27bb8201d83323eaafe730999702e032df34deb60c8e"
+    },
+    "artifacts/asap7/hk1_top/6_final.gds": {
+      "bytes": 2984896,
+      "sha256": "22fef7f384978c19d1567afe0acd27bb9d752a3b82577655474ee349f98ecadf"
+    },
+    "artifacts/asap7/hk1_top/6_report.json": {
+      "bytes": 3644,
+      "sha256": "359677e6ec7ae4ac5048099a0c298bf1b78635df639b347ab84dfd8aa82c5af9"
+    },
+    "artifacts/asap7/hk1_top/5_2_route.json": {
+      "bytes": 1170,
+      "sha256": "77489770f57f7ce369a38ac566d693595e5a8bbc2404f31156baf7774ac5086d"
+    },
+    "artifacts/gt2n/hello_soc/6_final.gds": {
+      "bytes": 1655750,
+      "sha256": "fc8321f19e35396360793de56606bd995da0979989e3ed4522492955ad1d4e26"
+    },
+    "artifacts/gt2n/hello_soc/6_report.json": {
+      "bytes": 2903,
+      "sha256": "fa0afcf2d56a14adff709adde50a3725559738d85c202fde5d1d32fdbd922f2d"
+    },
+    "artifacts/gt2n/hello_soc/5_2_route.json": {
+      "bytes": 1384,
+      "sha256": "fe02e1d6a8e328149f7bc66583bb5f18feba4c2b18906b98259fad672e441d8c"
+    },
+    "artifacts/gt2n/hk1_top/6_final.gds": {
+      "bytes": 6027086,
+      "sha256": "f3f74c7f1f9a14bc44f5c0fff3d842d535ff06f88f3ff8cc28a705e530453ce8"
+    },
+    "artifacts/gt2n/hk1_top/6_report.json": {
+      "bytes": 2861,
+      "sha256": "61e96a84e9cbaebcdf8fd63ee1547fbb0b7b75ed846a985c19b6aee0c8793732"
+    },
+    "artifacts/gt2n/hk1_top/5_2_route.json": {
+      "bytes": 1489,
+      "sha256": "3cadab89aafa44cfc343012efe6f44cf904d2410469e1b3ed4e4f2b61021d037"
+    }
+  }
+}

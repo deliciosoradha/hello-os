@@ -1,0 +1,261 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 218.97
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+sys_clk period_min = 281.03 fmax = 3558.38
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: gpio_r[0]$_DFFE_PN0P_
+          (removal check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+   117    0.10    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.00    0.00  100.00 ^ gpio_r[0]$_DFFE_PN0P_/RESETN (gt2_6t_dffasync_x1_w13_elvt)
+                                100.00   data arrival time
+
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ gpio_r[0]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                          4.98    4.98   library removal time
+                                  4.98   data required time
+-----------------------------------------------------------------------------
+                                  4.98   data required time
+                               -100.00   data arrival time
+-----------------------------------------------------------------------------
+                                 95.02   slack (MET)
+
+
+Startpoint: u_uart_rx.rx_sync0$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+Endpoint: u_uart_rx.rx_sync1$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by sys_clk)
+Path Group: sys_clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+     1    0.00    6.36   19.33   19.33 ^ u_uart_rx.rx_sync0$_DFF_PN1_/Q (gt2_6t_dffasync_x1_w13_elvt)
+                                         u_uart_rx.rx_sync0 (net)
+                  6.36    0.00   19.33 ^ u_uart_rx.rx_sync1$_DFF_PN1_/D (gt2_6t_dffasync_x1_w13_elvt)
+                                 19.33   data arrival time
+
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ u_uart_rx.rx_sync1$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                          5.21    5.21   library hold time
+                                  5.21   data required time
+-----------------------------------------------------------------------------
+                                  5.21   data required time
+                                -19.33   data arrival time
+-----------------------------------------------------------------------------
+                                 14.12   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: u_uart_rx.rx_sync0$_DFF_PN1_
+          (recovery check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+   117    0.10    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.00    0.00  100.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/SETN (gt2_6t_dffasync_x1_w13_elvt)
+                                100.00   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                                500.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                         -4.98  495.02   library recovery time
+                                495.02   data required time
+-----------------------------------------------------------------------------
+                                495.02   data required time
+                               -100.00   data arrival time
+-----------------------------------------------------------------------------
+                                395.02   slack (MET)
+
+
+Startpoint: bus_addr[1] (input port clocked by sys_clk)
+Endpoint: bus_rdata[2] (output port clocked by sys_clk)
+Path Group: sys_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 v input external delay
+     1    0.00    0.00    0.00  100.00 v bus_addr[1] (in)
+                                         bus_addr[1] (net)
+                  0.00    0.00  100.00 v _0622_/B (gt2_6t_or2_x1_w31_elvt)
+     1    0.00    2.02    6.07  106.07 v _0622_/Y (gt2_6t_or2_x1_w31_elvt)
+                                         _0116_ (net)
+                  2.02    0.00  106.07 v _0623_/C (gt2_6t_nor3_x1_w31_elvt)
+     5    0.00   11.41   13.80  119.87 ^ _0623_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0117_ (net)
+                 11.41    0.00  119.87 ^ _0631_/A (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00    7.25    9.60  129.47 v _0631_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _0125_ (net)
+                  7.25    0.00  129.47 v _0634_/A (gt2_6t_buf_x2_w31_elvt)
+    10    0.00    5.36   11.13  140.60 v _0634_/Y (gt2_6t_buf_x2_w31_elvt)
+                                         _0128_ (net)
+                  5.36    0.00  140.60 v _0635_/C (gt2_6t_nor3_x1_w31_elvt)
+     9    0.00   13.58   17.22  157.82 ^ _0635_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0129_ (net)
+                 13.58    0.00  157.82 ^ _0651_/B (gt2_6t_nand2_x1_w13_hvt)
+     1    0.00    6.68   18.22  176.04 v _0651_/Y (gt2_6t_nand2_x1_w13_hvt)
+                                         _0141_ (net)
+                  6.68    0.00  176.04 v _0656_/A2 (gt2_6t_aoi21_x1_w31_elvt)
+     1    0.00    4.21    4.98  181.03 ^ _0656_/Y (gt2_6t_aoi21_x1_w31_elvt)
+                                         bus_rdata[2] (net)
+                  4.21    0.00  181.03 ^ bus_rdata[2] (out)
+                                181.03   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                       -100.00  400.00   output external delay
+                                400.00   data required time
+-----------------------------------------------------------------------------
+                                400.00   data required time
+                               -181.03   data arrival time
+-----------------------------------------------------------------------------
+                                218.97   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: u_uart_rx.rx_sync0$_DFF_PN1_
+          (recovery check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+   117    0.10    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.00    0.00  100.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/SETN (gt2_6t_dffasync_x1_w13_elvt)
+                                100.00   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                                500.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                         -4.98  495.02   library recovery time
+                                495.02   data required time
+-----------------------------------------------------------------------------
+                                495.02   data required time
+                               -100.00   data arrival time
+-----------------------------------------------------------------------------
+                                395.02   slack (MET)
+
+
+Startpoint: bus_addr[1] (input port clocked by sys_clk)
+Endpoint: bus_rdata[2] (output port clocked by sys_clk)
+Path Group: sys_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 v input external delay
+     1    0.00    0.00    0.00  100.00 v bus_addr[1] (in)
+                                         bus_addr[1] (net)
+                  0.00    0.00  100.00 v _0622_/B (gt2_6t_or2_x1_w31_elvt)
+     1    0.00    2.02    6.07  106.07 v _0622_/Y (gt2_6t_or2_x1_w31_elvt)
+                                         _0116_ (net)
+                  2.02    0.00  106.07 v _0623_/C (gt2_6t_nor3_x1_w31_elvt)
+     5    0.00   11.41   13.80  119.87 ^ _0623_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0117_ (net)
+                 11.41    0.00  119.87 ^ _0631_/A (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00    7.25    9.60  129.47 v _0631_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _0125_ (net)
+                  7.25    0.00  129.47 v _0634_/A (gt2_6t_buf_x2_w31_elvt)
+    10    0.00    5.36   11.13  140.60 v _0634_/Y (gt2_6t_buf_x2_w31_elvt)
+                                         _0128_ (net)
+                  5.36    0.00  140.60 v _0635_/C (gt2_6t_nor3_x1_w31_elvt)
+     9    0.00   13.58   17.22  157.82 ^ _0635_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0129_ (net)
+                 13.58    0.00  157.82 ^ _0651_/B (gt2_6t_nand2_x1_w13_hvt)
+     1    0.00    6.68   18.22  176.04 v _0651_/Y (gt2_6t_nand2_x1_w13_hvt)
+                                         _0141_ (net)
+                  6.68    0.00  176.04 v _0656_/A2 (gt2_6t_aoi21_x1_w31_elvt)
+     1    0.00    4.21    4.98  181.03 ^ _0656_/Y (gt2_6t_aoi21_x1_w31_elvt)
+                                         bus_rdata[2] (net)
+                  4.21    0.00  181.03 ^ bus_rdata[2] (out)
+                                181.03   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                       -100.00  400.00   output external delay
+                                400.00   data required time
+-----------------------------------------------------------------------------
+                                400.00   data required time
+                               -181.03   data arrival time
+-----------------------------------------------------------------------------
+                                218.97   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.22e-04   1.48e-07   5.24e-06   1.27e-04  84.7%
+Combinational          1.51e-06   1.74e-06   1.99e-05   2.31e-05  15.3%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.24e-04   1.89e-06   2.51e-05   1.51e-04 100.0%
+                          82.1%       1.3%      16.7%

@@ -1,0 +1,4 @@
+[INFO] GEMM 8x8 INT8 (64 MACs = 128 ops/ciclo) checked: pass=64 fail=0
+[PASS] KILL_N_FAIL_CLOSED: acc cleared and active=0
+RESULT pass=65 fail=0
+tb/tb_systolic_8x8.v:124: $finish called at 327000 (1ps)

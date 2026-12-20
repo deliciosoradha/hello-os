@@ -1,0 +1,6 @@
+PASS: AHB GPIO @ 0x4000_1000
+INFO: 16-byte heartbeat loopback checked
+PASS: WDT kick keeps kill_n=1
+PASS: WDT timeout fail-closed kill_n=0
+RESULT pass=19 fail=0
+fpga/top_tb.v:150: $finish called at 36810000 (1ps)

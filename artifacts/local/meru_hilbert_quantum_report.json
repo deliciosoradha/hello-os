@@ -1,0 +1,216 @@
+{
+  "schema": "hello-os.meru-hilbert-quantum.v1",
+  "locality_benchmarks": [
+    {
+      "grid_side": 4,
+      "n_qubits": 16,
+      "n_couplers": 24,
+      "row_major_mean_stride": 2.5,
+      "hilbert_mean_stride": 2.6667,
+      "row_major_median_stride": 2.5,
+      "hilbert_median_stride": 1.0,
+      "row_major_unit_stride_frac": 0.5,
+      "hilbert_unit_stride_frac": 0.625,
+      "row_major_hotspot_segments": 2,
+      "hilbert_hotspot_segments": 3,
+      "row_major_mean_bipartition_cut": 4.0,
+      "hilbert_mean_bipartition_cut": 4.2667,
+      "row_major_max_bipartition_cut": 5,
+      "hilbert_max_bipartition_cut": 6
+    },
+    {
+      "grid_side": 8,
+      "n_qubits": 64,
+      "n_couplers": 112,
+      "row_major_mean_stride": 4.5,
+      "hilbert_mean_stride": 5.0714,
+      "row_major_median_stride": 4.5,
+      "hilbert_median_stride": 1.0,
+      "row_major_unit_stride_frac": 0.5,
+      "hilbert_unit_stride_frac": 0.5625,
+      "row_major_hotspot_segments": 2,
+      "hilbert_hotspot_segments": 1,
+      "row_major_mean_bipartition_cut": 8.0,
+      "hilbert_mean_bipartition_cut": 9.0159,
+      "row_major_max_bipartition_cut": 9,
+      "hilbert_max_bipartition_cut": 14
+    },
+    {
+      "grid_side": 16,
+      "n_qubits": 256,
+      "n_couplers": 480,
+      "row_major_mean_stride": 8.5,
+      "hilbert_mean_stride": 9.9167,
+      "row_major_median_stride": 8.5,
+      "hilbert_median_stride": 1.0,
+      "row_major_unit_stride_frac": 0.5,
+      "hilbert_unit_stride_frac": 0.5312,
+      "row_major_hotspot_segments": 4,
+      "hilbert_hotspot_segments": 1,
+      "row_major_mean_bipartition_cut": 16.0,
+      "hilbert_mean_bipartition_cut": 18.6667,
+      "row_major_max_bipartition_cut": 17,
+      "hilbert_max_bipartition_cut": 30
+    }
+  ],
+  "hardware_capacity_bounds": [
+    {
+      "hardware": "Colab T4 (16 GB)",
+      "vram_gb": 16.0,
+      "usable_gib": 13.6,
+      "lane_exact_statevector_c64_qubits": 30,
+      "lane_exact_statevector_c128_qubits": 29,
+      "lane_exact_noisy_density_matrix_c64_qubits": 15,
+      "lane_meru_excitation_conserving_c64": {
+        "k_le_2_qubits": 60420,
+        "k_le_3_qubits": 2220,
+        "k_le_4_qubits": 457,
+        "caveat": "Exact ONLY for excitation-conserving Hamiltonians (e.g. XY/transmon leakage)."
+      },
+      "lane_mps_tensornet_area_law_qubits": {
+        "chi_32": 2000,
+        "chi_64": 2000,
+        "chi_128": 2000,
+        "chi_256": 2000
+      },
+      "lane_clifford_stabilizer_qec_qubits": 170896,
+      "lane_hyperq_batched_trajectories_c64": {
+        "patch_12q_concurrent_trajectories": 445644,
+        "patch_16q_concurrent_trajectories": 27852,
+        "patch_20q_concurrent_trajectories": 1740
+      }
+    },
+    {
+      "hardware": "Colab L4 / RTX 4090 (24 GB)",
+      "vram_gb": 24.0,
+      "usable_gib": 20.4,
+      "lane_exact_statevector_c64_qubits": 31,
+      "lane_exact_statevector_c128_qubits": 30,
+      "lane_exact_noisy_density_matrix_c64_qubits": 15,
+      "lane_meru_excitation_conserving_c64": {
+        "k_le_2_qubits": 74000,
+        "k_le_3_qubits": 2542,
+        "k_le_4_qubits": 506,
+        "caveat": "Exact ONLY for excitation-conserving Hamiltonians (e.g. XY/transmon leakage)."
+      },
+      "lane_mps_tensornet_area_law_qubits": {
+        "chi_32": 2000,
+        "chi_64": 2000,
+        "chi_128": 2000,
+        "chi_256": 2000
+      },
+      "lane_clifford_stabilizer_qec_qubits": 209305,
+      "lane_hyperq_batched_trajectories_c64": {
+        "patch_12q_concurrent_trajectories": 668467,
+        "patch_16q_concurrent_trajectories": 41779,
+        "patch_20q_concurrent_trajectories": 2611
+      }
+    },
+    {
+      "hardware": "A100 / H100 (80 GB)",
+      "vram_gb": 80.0,
+      "usable_gib": 68.0,
+      "lane_exact_statevector_c64_qubits": 33,
+      "lane_exact_statevector_c128_qubits": 32,
+      "lane_exact_noisy_density_matrix_c64_qubits": 16,
+      "lane_meru_excitation_conserving_c64": {
+        "k_le_2_qubits": 100000,
+        "k_le_3_qubits": 3797,
+        "k_le_4_qubits": 684,
+        "caveat": "Exact ONLY for excitation-conserving Hamiltonians (e.g. XY/transmon leakage)."
+      },
+      "lane_mps_tensornet_area_law_qubits": {
+        "chi_32": 2000,
+        "chi_64": 2000,
+        "chi_128": 2000,
+        "chi_256": 2000
+      },
+      "lane_clifford_stabilizer_qec_qubits": 382137,
+      "lane_hyperq_batched_trajectories_c64": {
+        "patch_12q_concurrent_trajectories": 2228224,
+        "patch_16q_concurrent_trajectories": 139264,
+        "patch_20q_concurrent_trajectories": 8704
+      }
+    },
+    {
+      "hardware": "8x H100 NVLink Node (640 GB)",
+      "vram_gb": 640.0,
+      "usable_gib": 544.0,
+      "lane_exact_statevector_c64_qubits": 36,
+      "lane_exact_statevector_c128_qubits": 35,
+      "lane_exact_noisy_density_matrix_c64_qubits": 18,
+      "lane_meru_excitation_conserving_c64": {
+        "k_le_2_qubits": 100000,
+        "k_le_3_qubits": 7594,
+        "k_le_4_qubits": 1151,
+        "caveat": "Exact ONLY for excitation-conserving Hamiltonians (e.g. XY/transmon leakage)."
+      },
+      "lane_mps_tensornet_area_law_qubits": {
+        "chi_32": 2000,
+        "chi_64": 2000,
+        "chi_128": 2000,
+        "chi_256": 2000
+      },
+      "lane_clifford_stabilizer_qec_qubits": 1080847,
+      "lane_hyperq_batched_trajectories_c64": {
+        "patch_12q_concurrent_trajectories": 17825792,
+        "patch_16q_concurrent_trajectories": 1114112,
+        "patch_20q_concurrent_trajectories": 69632
+      }
+    }
+  ],
+  "verified_noisy_trajectory_sim": {
+    "mode": "NUMPY_VERIFIED_CPU",
+    "grid_side": 2,
+    "n_qubits": 4,
+    "depth": 2,
+    "trajectories": 32,
+    "seed": 108,
+    "max_norm_error": 0.0,
+    "even_parity_prob": 0.583748,
+    "odd_parity_prob": 0.416253,
+    "meru_sector_probabilities": [
+      0.047774,
+      0.315298,
+      0.472645,
+      0.100954,
+      0.063329
+    ],
+    "defect_heatmap_2d": [
+      [
+        0.05812,
+        0.0713
+      ],
+      [
+        0.04803,
+        0.05812
+      ]
+    ],
+    "excited_prob_2d": [
+      [
+        0.44363,
+        0.43939
+      ],
+      [
+        0.46775,
+        0.466
+      ]
+    ],
+    "elapsed_ms": 487.106
+  },
+  "gpu_quantum_backends": {
+    "pytorch_hyperq": {
+      "mode": "DRY_RUN_NO_PYTORCH",
+      "install": "pip install torch"
+    },
+    "triton_fused_kernel": {
+      "mode": "DRY_RUN_NO_TRITON",
+      "install": "pip install triton"
+    },
+    "cudaq": {
+      "mode": "DRY_RUN_NO_CUDAQ",
+      "install": "pip install cudaq"
+    }
+  },
+  "heatmap_png": "artifacts/local/meru_hilbert_qubit_heatmap.png"
+}

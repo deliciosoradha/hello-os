@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Deterministic Zero-LLM Fast-Lane Containment for Autonomous Agent Systems},
+  pdfauthor={Axel Padilla — Radhika Chain Research}
+}
+
+\title{\textbf{Deterministic Zero-LLM Fast-Lane Containment for Autonomous Agent Systems:\\
+Hardware Watchdog, Unified URAM/Systolic Extensions, HK-1 Primitives, and Dual-Rail x402/MPP Settlement}}
+
+\author{Axel Padilla\\
+\small Radhika Chain Research (\texttt{https://radhikachain.xyz})\\
+\small Repository: \texttt{https://github.com/deliciosoradha/hello-os} (License: BSL 1.1)}
+
+\date{December 20, 2026 \quad|\quad Preprint v3.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autonomous AI agents that execute financial, infrastructure, or cyber-physical actions cannot safely rely on probabilistic language models to enforce hard safety boundaries. We present the \textbf{Radhika Chain / Hello OS v2/v3} deterministic fast-lane architecture: a zero-LLM containment and verification pipeline anchored in three verifiable layers. First, a freestanding ARM Cortex-M4 kernel—\textbf{596 bytes} in v2 and extended to \textbf{939 bytes} in v3 (\texttt{hello\_os.bin})—drives a fail-closed hardware watchdog (\texttt{hello\_soc}) over a 32-bit AHB-Lite bus with a 16-byte XOR-checksummed heartbeat frame and active-low \texttt{kill\_n} latching containment across v2 peripherals (19/19 checks in \texttt{top\_tb\_legacy.v}) and v3 zero-copy Unified-RAM, Treeseracto $Q_4$ 108\,KiB BRAM, and $8\times 8$ INT8 systolic extensions (21/21 checks in \texttt{top\_tb.v}, 13/13 in \texttt{tb\_treeseracto\_108k.v}, and 65/65 in \texttt{tb\_systolic\_8x8.v}). Second, the \textbf{HK-1} deterministic primitive suite (\texttt{mod108}, \texttt{hilbert2d}, and \texttt{rfc\_mac}) achieves bit-exact RTL-to-C parity across 74,944 verification vectors and sustains 6,223.4 chained SHA-256 \texttt{GateReceipt} decisions/s on commodity x86\_64 hardware with zero mismatches over 100,000 iterations. Third, at the network perimeter, agent monetization and access control operate over dual-rail \textbf{HTTP 402} settlement (\textbf{x402 v2} on Base mainnet \texttt{eip155:8453} and \textbf{MPP} on Tempo \texttt{4217}) with fail-closed policy enforcement. We summarize companion OpenROAD 7\,nm/2\,nm silicon closure and live Tesla T4 CUDA-Q v3 findings while explicitly separating verified runtime/RTL measurements from predictive EDA scaling and speculative hardware concepts.
+\end{abstract}
+
+\section{Introduction and Threat Model}
+Language-model-mediated guardrails remain vulnerable to prompt injection, context truncation, and non-deterministic refusal failures. When autonomous agents hold payment keys, operate network sensors, or interact with physical actuators, safety invariants must be enforced by a deterministic, auditable \emph{fast lane} that never invokes an LLM during the decision step.
+
+Our design enforces three invariant properties:
+\begin{enumerate}
+  \item \textbf{Fail-Closed Containment:} Any missed heartbeat, corrupted frame checksum, explicit kill-switch write (\texttt{0xFF}), or policy mismatch latches hardware containment (\texttt{kill\_n = 0}) or denies execution (\texttt{DENY\_FAIL\_CLOSED}) without human intervention.
+  \item \textbf{Bit-Exact Cross-Layer Parity:} Primitives implemented in synthesizable Verilog RTL match their host/embedded C and Rust twins bit-for-bit against golden RTL-generated vectors.
+  \item \textbf{Cryptographic Auditability and Evidence Discipline:} Every fast-lane decision emits a SHA-256-chained \texttt{GateReceipt}, and every engineering claim is tagged by verification tier (\texttt{VERIFIED\_LOCAL}, \texttt{VERIFIED\_LIVE}, \texttt{VERIFIED\_EDA\_PREDICTIVE}, or \texttt{SPEC\_ONLY}).
+\end{enumerate}
+
+\section{Hardware-Anchored Containment (\texttt{hello\_soc} v2/v3 + ARM Cortex-M4)}
+The bare-metal execution anchor couples a 32-bit AHB-Lite slave bridge (\texttt{ahb\_lite\_bridge\_108k.v}, decoding \texttt{0x4000\_0000..0x4003\_FFFF}) to the \texttt{hello\_soc} peripheral shell (Table~\ref{tab:socmap}). All v2 containment addresses (\texttt{0x0000..0x2004}) remain intact in v3 while adding zero-copy GPU/URAM and Treeseracto $Q_4$ BRAM windows governed by the same fail-closed \texttt{kill\_n} gate.
+
+\begin{table}[h]
+\centering
+\caption{Unified \texttt{hello\_soc} v2/v3 Memory Map and Fail-Closed Watchdog Registers}
+\label{tab:socmap}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Address} & \textbf{Register / Window} & \textbf{Access} & \textbf{Function} \\
+\midrule
+\texttt{0x4000\_0000} & \texttt{UART\_TXDATA} & W & 8N1 serial transmit byte (16-byte heartbeat stream) \\
+\texttt{0x4000\_0004} & \texttt{UART\_STATUS} & R & \texttt{tx\_busy}, \texttt{rx\_valid}, \texttt{wdt\_fault}, \texttt{gpu\_busy}, \texttt{gpu\_done} \\
+\texttt{0x4000\_0008} & \texttt{UART\_RXDATA} & R & Received control byte (clears \texttt{rx\_valid}) \\
+\texttt{0x4000\_1000} & \texttt{GPIO\_OUT}    & R/W & Status pins: \texttt{bit0=alive}, \texttt{bit1=ok}, \texttt{bit2=kill} \\
+\texttt{0x4000\_2000} & \texttt{WDT\_CTRL}    & W & \texttt{0x5A}=arm, \texttt{0xA5}=kick, \texttt{0xFF}=latch kill-switch \\
+\texttt{0x4000\_2004} & \texttt{WDT\_STATUS}  & R & \texttt{bit0=armed}, \texttt{bit1=fault\_latched} (\texttt{kill\_n = \textasciitilde wdt\_fault}) \\
+\texttt{0x4000\_3000..33FC} & \texttt{URAM\_TILE} & R/W & v3 4-bank zero-copy SRAM + Hilbert-2D swizzle (256$\times$32\,b) \\
+\texttt{0x4000\_4000..400C} & \texttt{GPU\_SIMD}  & R/W & v3 \texttt{GPU\_CTRL/CFG/ACC/CYCLES} gated by \texttt{kill\_n} \\
+\texttt{0x4002\_0000..3AFFF} & \texttt{TREESERACTO} & R/W & v3 108\,KiB BRAM (16 $Q_4$ vertices $\times$ 64 Hilbert-$8\times 8$ slots) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{16-Byte Heartbeat Frame and Bare-Metal Firmware (v2 596\,B $\rightarrow$ v3 939\,B)}
+Each operational cycle emits a 16-byte frame over UART: magic bytes \texttt{"HO"} (\texttt{0x48, 0x4F}), protocol version, watchdog/GPU status flags, 32-bit little-endian tick counter, 32-bit command/GPU counter, ASCII status tag (\texttt{"OK!"} or \texttt{"KIL"}), and a 1-byte XOR checksum over bytes 0--14. Once \texttt{wdt\_fault} latches—either through timeout expiration or an explicit \texttt{0xFF} write—subsequent \texttt{0xA5} kicks are ignored and URAM/GPU/systolic execution is gated until hardware reset (\texttt{rst\_n = 0}).
+
+Cross-compiled with \texttt{arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O2 -ffreestanding -nostdlib -Wall -Wextra} with zero libc or libgcc dependencies, the baseline \textbf{v2} kernel links into \textbf{596 bytes} of \texttt{.text} (0 bytes \texttt{.data}, 0 bytes \texttt{.bss}), while the unified \textbf{v3} kernel (\texttt{kernel/kernel.c}) links into \textbf{939 bytes} of \texttt{.text} (0 bytes \texttt{.data}, 0 bytes \texttt{.bss}) adding a zero-copy URAM self-test (\texttt{URAM[64] == 200}), UART \texttt{'G'} GPU trigger, and \texttt{gpu\_ok} telemetry. Golden RTL simulations in Icarus Verilog 12.0 pass \textbf{19/19 checks} on v2 (\texttt{fpga/top\_tb\_legacy.v}), \textbf{21/21 checks} on unified v3 (\texttt{fpga/top\_tb.v}), \textbf{13/13 checks} on the 108\,KiB Treeseracto $Q_4$ BRAM fabric (\texttt{uram/tb\_treeseracto\_108k.v}), and \textbf{65/65 checks} on the output-stationary $8\times 8$ INT8 systolic array (\texttt{tb/tb\_systolic\_8x8.v}).
+
+\section{HK-1 Deterministic Primitives and Runtime Efficiency}
+The HK-1 test-chip RTL (\texttt{hk1\_top.v}, Tiny Tapeout pinout) implements three combinational/sequential deterministic primitives:
+\begin{itemize}
+  \item \textbf{\texttt{mod108}:} Chinese Remainder Theorem ($108 = 4 \times 27$) multiplier-free hardware Proof-of-Karma divisibility gate ($n \bmod 108 = 0$).
+  \item \textbf{\texttt{hilbert2d}:} Order-4 (RTL core) and Order-8 (65,536-point bijection) 2D Hilbert spatial indexing with strict unit Manhattan adjacency ($\Delta x + \Delta y = 1$).
+  \item \textbf{\texttt{rfc\_mac}:} Fused-LUT fixed-point Q1.15 Resonant Fractal Compression multiply-accumulate datapath.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Measured Verification Parity and Host x86\_64 Throughput (Zero-LLM Fast Lane)}
+\label{tab:parity}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Subsystem / Benchmark} & \textbf{Vectors / Ops} & \textbf{Failures} & \textbf{Median Latency (p50)} & \textbf{Throughput} \\
+\midrule
+\texttt{hello\_soc} v2 RTL (\texttt{top\_tb\_legacy.v}) & 19 checks & 0 & --- & Simulated (Icarus 12.0) \\
+\texttt{hello\_soc} v3 RTL (\texttt{top\_tb.v}) & 21 checks & 0 & --- & Simulated (Icarus 12.0) \\
+Treeseracto $Q_4$ (\texttt{tb\_treeseracto\_108k.v}) & 13 checks & 0 & --- & Simulated (Icarus 12.0) \\
+Systolic $8\times 8$ INT8 (\texttt{tb\_systolic\_8x8.v}) & 65 checks & 0 & --- & Simulated (Icarus 12.0) \\
+\texttt{hk1\_top} RTL (\texttt{tb\_hk1.v}) & 6,667 checks & 0 & --- & Simulated (Icarus 12.0) \\
+RTL$\leftrightarrow$C parity (\texttt{mod108}) & 8,000 nonces & 0 & 0.168 $\mu$s (C) / 0.154 $\mu$s (Rust) & 3.32M ops/s (C) \\
+RTL$\leftrightarrow$C parity (\texttt{hilbert8}) & 65,536 pts & 0 & 0.349 $\mu$s (C) / 0.154 $\mu$s (Rust) & 2.05M ops/s (C) \\
+RTL$\leftrightarrow$C parity (\texttt{rfc\_mac}) & 1,408 vectors & 0 & 0.172 $\mu$s (C) / 0.154 $\mu$s (Rust) & 5.74M ops/s (C) \\
+\texttt{hello\_os\_runtime} (\texttt{GateReceipt}) & 100,000 iters & 0 & 160.7 $\mu$s/receipt & 6,223.4 receipts/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over 100,000 consecutive fast-lane evaluations (\texttt{bench/results/runtime.json}), \texttt{hello\_os\_runtime} minted 100,000 chained SHA-256 \texttt{GateReceipt}s in 16.07 seconds with \texttt{mismatches = 0} and \texttt{receipt\_chain\_ok = true}.
+
+\section{Companion Silicon Closure and Tesla T4 CUDA-Q v3 Summary}
+In our companion physical-silicon and hybrid quantum-classical paper (\texttt{hello\_os\_v2\_asap7\_gt2n\_silicon\_paper.pdf}), both \texttt{hello\_soc} and \texttt{hk1\_top} complete end-to-end RTL-to-GDSII hardening with 0 DRC errors and LEC PASS across predictive 7\,nm ASAP7 and 2\,nm GT2N GAAFET+BSPDN flows. Following CRT \texttt{mod108} and fused-LUT \texttt{rfc\_mac} timing closure, \texttt{hk1\_top} closes 500\,MHz ASAP7 timing ($+37.57\,$ps setup WNS, $0.0\,$ps TNS, 509.57\,MHz $F_{\max}$) and scales 2.72$\times$ to 1.3869\,GHz on 2\,nm GT2N (2.28$\times$ smaller die, bounded at $-221.04\,$ps by ~38 ELVT combinational multiplier levels). Live execution on a Google Colab Tesla T4 (\texttt{sm\_75}, CUDA 13.0) further confirms CUDA-Q 0.17.0 (\texttt{LIVE\_CUDAQ}, 4q--16q GHZ and 16q Hilbert-2D lattice), Triton 3.8.0 fused kernels (14.544\,G-amplitudes/s and 1.2155$\times$/1.3373$\times$ Hilbert-2D coalescing speedups), native \texttt{sm\_75} \texttt{sim\_treeseracto\_q8} (57.82\,GOPS host sim) and \texttt{WDT+16B} (66.82\,G-checks/s), and 13/13 GPU \texttt{pytest} checks.
+
+\section{Network Perimeter: Dual-Rail x402 v2 and MPP Settlement}
+At the autonomous-agent API boundary (\texttt{https://radhikachain.xyz} and \texttt{https://pay.radhikachain.xyz}), metered telemetry and routing endpoints enforce fail-closed HTTP \texttt{402 Payment Required} challenges supporting two interoperable settlement rails:
+\begin{enumerate}
+  \item \textbf{x402 v2 (EIP-3009 USDC on Base Mainnet, \texttt{eip155:8453}):} Cryptographic authorization headers bound to resource routes, verified through a public facilitator with replay protection and verified on-chain settlement.
+  \item \textbf{Machine Payments Protocol (MPP on Tempo Mainnet, chain \texttt{4217}):} Standard \texttt{WWW-Authenticate} challenge/receipt headers with PostgreSQL ledger invariants (zero duplicate transactions, zero orphan payments).
+\end{enumerate}
+Public machine discovery (\texttt{/openapi.json}, \texttt{/.well-known/agent.json}, \texttt{/llms.txt}) and published TypeScript/MCP packages (\texttt{@radhikachain/sdk}, \texttt{@radhikachain/cli}, \texttt{@radhikachain/mcp} v0.1.1) allow third-party agents to inspect challenges, enforce local spend budgets fail-closed, and settle autonomously without sharing custodial API keys.
+
+\section{Physical, Architectural, and Resource Scope Boundaries}
+To preserve reproducibility and scientific integrity, we state scope boundaries strictly in terms of physical, architectural, and resource constraints:
+\begin{itemize}
+  \item \textbf{Verified computational, firmware, and EDA artifacts:} FPGA v2/v3 RTL simulations (19/19, 21/21, 13/13, and 65/65 checks), HK-1 RTL$\leftrightarrow$C bit-exact parity (74,944 vectors, 0 failures), 596\,B (v2) and 939\,B (v3) freestanding ARM Cortex-M4 binaries, x86\_64 fast-lane SHA-256 receipt chain (100,000/100,000), OpenROAD physical RTL-to-GDSII implementations in open academic predictive PDKs (ASAP7 7\,nm FinFET and GT2N 2\,nm GAAFET+BSPDN), live Tesla T4 CUDA-Q/Triton/CUDA telemetry, and live production x402/MPP endpoints.
+  \item \textbf{Physical and architectural boundaries (non-fabricated predictive PDKs):} OpenROAD ASAP7 (7\,nm) and GT2N (2\,nm) are academic predictive standard-cell technologies for physical design and scaling analysis; they are not foundry-qualified tape-out masks. Sub-3\,nm nanosheet scaling introduces quantum-mechanical gate tunneling and multi-$V_t$ static leakage trade-offs, while speculative photonic/plasmonic interconnects and 2D-material channels remain bounded by plasmonic ohmic propagation loss, zero-bandgap graphene switching limits, and the absence of open multi-project-wafer foundry PDKs. Physical CMOS tape-out targets open-shuttle processes (e.g., SkyWater 130\,nm / Tiny Tapeout).
+\end{itemize}
+The unified codebase is released under \textbf{Business Source License 1.1 (BSL 1.1)} permitting non-production research, peer review, and evaluation, converting to \textbf{Apache-2.0} on December 18, 2030.
+
+\end{document}

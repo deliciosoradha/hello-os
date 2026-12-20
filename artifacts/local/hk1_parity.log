@@ -1,0 +1,23 @@
+make[1]: se entra en el directorio '/run/media/deli/891dba9b-3cb0-42cd-96dd-b8f9fe066a0a/workspace/hello-os/hk1'
+cc -O2 -Wall -Wextra -std=gnu11 -Ijayah -c jayah/hk1_core.c -o jayah/hk1_core.o
+ar rcs jayah/libhk1_core.a jayah/hk1_core.o
+cc -O2 -Wall -Wextra -std=gnu11 -Ijayah jayah/verify_parity.c jayah/libhk1_core.a -o jayah/verify_parity
+iverilog -g2005 -o /tmp/tb_rfc_dump_hk1.vvp rtl/rfc_mac.v jayah/rfc_mac_iw.v jayah/tb_rfc_dump.v
+vvp /tmp/tb_rfc_dump_hk1.vvp
+rfc dump: 1408 vectors written
+jayah/tb_rfc_dump.v:46: $finish called at 1408000 (1ps)
+iverilog -g2005 -o /tmp/tb_hk1_repro.vvp rtl/*.v tb/tb_hk1.v
+vvp /tmp/tb_hk1_repro.vvp +dump
+mod108: 5002 checks, 0 errors
+rfc: cumulative 6410 checks, 0 errors
+hilbert4: cumulative 6667 checks, 0 errors
+hilbert8: 65536 puntos volcados
+RESULT: PASS (6667 checks)
+tb/tb_hk1.v:224: $finish called at 494443000 (1ps)
+jayah/verify_parity
+mod108: 8000 nonces, 0 failures
+hilbert8: 65536 vectors, 0 failures
+hilbert4: bijection failures=0
+rfc: 1408 vectors, 0 failures
+PARITY: PASS
+make[1]: se sale del directorio '/run/media/deli/891dba9b-3cb0-42cd-96dd-b8f9fe066a0a/workspace/hello-os/hk1'

@@ -1,0 +1,569 @@
+{
+  "schema": "hello-os.t4-cudaq-v3.v1",
+  "timestamp_utc": "2026-12-20T02:30:43Z",
+  "status": "PASS",
+  "telemetry": {
+    "python_version": "3.13.18",
+    "gpu_name": "Tesla T4",
+    "driver_version": "580.82.07",
+    "cuda_driver_version": "13.0",
+    "nvcc_version": "13.0",
+    "compute_cap": "7.5",
+    "cuda_arch": "sm_75",
+    "vram_total": "15360 MiB",
+    "nvidia_smi_rc": 0
+  },
+  "native_cuda_sm75": {
+    "hello_ashta_kernel": {
+      "status": "PASS",
+      "rc": 0,
+      "arch": "sm_75",
+      "elapsed_s": 2.366,
+      "output": "candidate 0 mean=1.0000 max_delta=0.0000 hard_fail=0 rerank=1.1000\ncandidate 1 mean=0.1318 max_delta=1.0000 hard_fail=1 rerank=0.1857\ncandidate 2 mean=0.9818 max_delta=0.2000 hard_fail=0 rerank=1.0882\ncandidate 3 mean=0.9182 max_delta=0.6000 hard_fail=0 rerank=1.0468\nHELLO_ASHTA_KERNEL_OK n=4"
+    },
+    "sim_hello_l4": {
+      "status": "FAIL",
+      "rc": 1,
+      "arch": "sm_75",
+      "elapsed_s": 1.547,
+      "wdt_16b_status": "PASS",
+      "wdt_checks": 16777216,
+      "wdt_ms": 0.251,
+      "wdt_g_checks_per_sec": 66.82,
+      "hilbert8_status": "PASS",
+      "mod108_status": "FAIL",
+      "mod108_ms": 0.192,
+      "mod108_hits": 1,
+      "mod108_errors": 155344,
+      "diagnostic": "mod108 kernel in cuda/sim_hello_l4.cu uses 0x25ED097B (2^38/432) instead of 2^38/108; WDT+16B and Hilbert-8 sub-checks PASS",
+      "output": "GPU: Tesla T4 (SM 7.5, 15.6 GB VRAM)\n[hello_soc v2 WDT+16B] N=16777216 | 0.251 ms | 66.82 G-checks/s | errors=0 -> PASS\n[hello-hk1 Hilbert-8]  65536 pts | Manhattan violations=0 -> PASS\n[hello-hk1 mod108]     N=16777216 | 0.192 ms | hits=1 | errors=155344 -> FAIL"
+    },
+    "sim_treeseracto_q8": {
+      "status": "PASS",
+      "rc": 0,
+      "arch": "sm_75",
+      "elapsed_s": 2.25,
+      "host_sim_ms": 145.076,
+      "iters": 2000,
+      "total_ops": 8389000000.0,
+      "host_sim_gops": 57.82,
+      "output": "=== Super-Treeseracto Q8 (256 tiles x 16 vertices x 8x8 INT8) ===\nHost GPU sim time : 145.076 ms (iters=2000, total_ops=8.389e+09, host_sim=57.82 GOPS)\nSample C[0]=126000  Q8_hops[0]=2000\nSilicon @ 2.0 GHz : 1.048576 PetaOPS (INT8/FP8 dense)\nOn-Chip URAM      : 27.00 MiB (256 x 108 KiB, 258,048 active symbols)\nInternal BW       : 32.77 TB/s (32-bit/bank) | 131.07 TB/s (128-bit/bank)"
+    }
+  },
+  "packages": {
+    "torch": {
+      "status": "PREINSTALLED",
+      "version": "2.14.1+cu130"
+    },
+    "triton": {
+      "status": "PREINSTALLED",
+      "version": "3.8.0"
+    },
+    "cudaq": {
+      "status": "INSTALLED",
+      "version": "CUDA-Q Version 0.17.0 (https://github.com/NVIDIA/cuda-quantum 1750574c92c613ff76c52fdbaa9289d864a3d640)",
+      "install_s": 24.894
+    }
+  },
+  "benchmarks": {
+    "hello_cudaq_kernel": {
+      "mode": "LIVE_CUDAQ",
+      "target": "nvidia",
+      "counts": {
+        "00": 989,
+        "11": 1011
+      },
+      "even_parity": 2000,
+      "odd_parity": 0,
+      "shots": 2000,
+      "elapsed_s": 1.3
+    },
+    "probe_gpu_quantum_backends": {
+      "pytorch_hyperq": {
+        "mode": "LIVE_PYTORCH_CUDA_HYPERQ",
+        "torch_version": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "n_qubits": 12,
+        "trajectories": 256,
+        "streams": 4,
+        "mean_norm_sq": 1.0,
+        "elapsed_ms": 446.672
+      },
+      "triton_fused_kernel": {
+        "mode": "LIVE_TRITON_GPU",
+        "triton_version": "3.8.0",
+        "n_pairs": 524288,
+        "elapsed_ms": 0.1617,
+        "effective_g_amplitudes_per_sec": 6.483
+      },
+      "cudaq": {
+        "mode": "LIVE_CUDAQ",
+        "shots": 2000,
+        "counts": {
+          "0000": 1002,
+          "1111": 998
+        },
+        "even_parity": 2000,
+        "odd_parity": 0
+      }
+    },
+    "cudaq_scaling": {
+      "mode": "LIVE_CUDAQ",
+      "cudaq_version": "CUDA-Q Version 0.17.0 (https://github.com/NVIDIA/cuda-quantum 1750574c92c613ff76c52fdbaa9289d864a3d640)",
+      "target_requested": "nvidia",
+      "target_used": "nvidia",
+      "target_note": "",
+      "ghz_scaling": [
+        {
+          "n_qubits": 4,
+          "shots": 2000,
+          "elapsed_ms": 0.889,
+          "even_parity": 2000,
+          "odd_parity": 0,
+          "ghz_00_11_fraction": 1.0,
+          "statevector_bytes_c64": 128,
+          "density_matrix_bytes_c64": 2048
+        },
+        {
+          "n_qubits": 8,
+          "shots": 2000,
+          "elapsed_ms": 3.64,
+          "even_parity": 2000,
+          "odd_parity": 0,
+          "ghz_00_11_fraction": 1.0,
+          "statevector_bytes_c64": 2048,
+          "density_matrix_bytes_c64": 524288
+        },
+        {
+          "n_qubits": 12,
+          "shots": 2000,
+          "elapsed_ms": 4.416,
+          "even_parity": 2000,
+          "odd_parity": 0,
+          "ghz_00_11_fraction": 1.0,
+          "statevector_bytes_c64": 32768,
+          "density_matrix_bytes_c64": 134217728
+        },
+        {
+          "n_qubits": 14,
+          "shots": 2000,
+          "elapsed_ms": 2.731,
+          "even_parity": 2000,
+          "odd_parity": 0,
+          "ghz_00_11_fraction": 1.0,
+          "statevector_bytes_c64": 131072,
+          "density_matrix_bytes_c64": 2147483648
+        },
+        {
+          "n_qubits": 16,
+          "shots": 2000,
+          "elapsed_ms": 3.046,
+          "even_parity": 2000,
+          "odd_parity": 0,
+          "ghz_00_11_fraction": 1.0,
+          "statevector_bytes_c64": 524288,
+          "density_matrix_bytes_c64": 34359738368
+        }
+      ],
+      "hilbert2d_16q_lattice": {
+        "n_qubits": 16,
+        "shots": 2000,
+        "elapsed_ms": 3.296,
+        "unique_bitstrings": 1530,
+        "even_parity": 974,
+        "odd_parity": 1026
+      }
+    },
+    "pytorch_hyperq_hilbert2d_4streams": {
+      "mode": "LIVE_PYTORCH_CUDA_HYPERQ",
+      "torch_version": "2.14.1+cu130",
+      "gpu": "Tesla T4",
+      "benchmarks": [
+        {
+          "n_qubits": 12,
+          "n_couplers": 16,
+          "depth": 2,
+          "trajectories": 256,
+          "streams": 4,
+          "single_stream_ms": 26.632,
+          "multi_stream_ms": 60.788,
+          "hyperq_speedup": 0.4381,
+          "multi_stream_trajectories_per_sec": 4211.33,
+          "max_norm_error": 1.2e-07,
+          "even_parity_prob": 0.498923,
+          "odd_parity_prob": 0.501077,
+          "peak_vram_mb": 88.63
+        },
+        {
+          "n_qubits": 14,
+          "n_couplers": 20,
+          "depth": 2,
+          "trajectories": 256,
+          "streams": 4,
+          "single_stream_ms": 106.747,
+          "multi_stream_ms": 106.65,
+          "hyperq_speedup": 1.0009,
+          "multi_stream_trajectories_per_sec": 2400.37,
+          "max_norm_error": 1.2e-07,
+          "even_parity_prob": 0.501075,
+          "odd_parity_prob": 0.498925,
+          "peak_vram_mb": 221.08
+        },
+        {
+          "n_qubits": 16,
+          "n_couplers": 24,
+          "depth": 2,
+          "trajectories": 256,
+          "streams": 4,
+          "single_stream_ms": 472.657,
+          "multi_stream_ms": 483.21,
+          "hyperq_speedup": 0.9782,
+          "multi_stream_trajectories_per_sec": 529.79,
+          "max_norm_error": 1.2e-07,
+          "even_parity_prob": 0.502929,
+          "odd_parity_prob": 0.497071,
+          "peak_vram_mb": 751.07
+        }
+      ]
+    },
+    "pytorch_hyperq_hilbert2d_8streams": {
+      "mode": "LIVE_PYTORCH_CUDA_HYPERQ",
+      "torch_version": "2.14.1+cu130",
+      "gpu": "Tesla T4",
+      "benchmarks": [
+        {
+          "n_qubits": 16,
+          "n_couplers": 24,
+          "depth": 2,
+          "trajectories": 256,
+          "streams": 8,
+          "single_stream_ms": 472.826,
+          "multi_stream_ms": 493.311,
+          "hyperq_speedup": 0.9585,
+          "multi_stream_trajectories_per_sec": 518.94,
+          "max_norm_error": 1.2e-07,
+          "even_parity_prob": 0.502525,
+          "odd_parity_prob": 0.497475,
+          "peak_vram_mb": 751.07
+        }
+      ]
+    },
+    "meru_subspace_compression": {
+      "schema": "hello-os.meru-compression.v1",
+      "verify_n_qubits": 12,
+      "checked_states": 299,
+      "parity_and_bijection_errors": 0,
+      "parity_verified": true,
+      "caveat": "Compression is exact ONLY for excitation-conserving Hamiltonians; generic volume-law circuits still require O(2^n) amplitudes.",
+      "scaling": [
+        {
+          "n_qubits": 8,
+          "full_hilbert_dim": 256,
+          "full_bytes_c64": 2048,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 9,
+              "shell_dim_ck": 8,
+              "subspace_bytes_c64": 72,
+              "compression_ratio_vs_2n": 28.4444,
+              "vram_savings_pct": 96.484375
+            },
+            "k_le_2": {
+              "subspace_dim": 37,
+              "shell_dim_ck": 28,
+              "subspace_bytes_c64": 296,
+              "compression_ratio_vs_2n": 6.9189,
+              "vram_savings_pct": 85.546875
+            },
+            "k_le_3": {
+              "subspace_dim": 93,
+              "shell_dim_ck": 56,
+              "subspace_bytes_c64": 744,
+              "compression_ratio_vs_2n": 2.7527,
+              "vram_savings_pct": 63.671875
+            },
+            "k_le_4": {
+              "subspace_dim": 163,
+              "shell_dim_ck": 70,
+              "subspace_bytes_c64": 1304,
+              "compression_ratio_vs_2n": 1.5706,
+              "vram_savings_pct": 36.328125
+            }
+          }
+        },
+        {
+          "n_qubits": 12,
+          "full_hilbert_dim": 4096,
+          "full_bytes_c64": 32768,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 13,
+              "shell_dim_ck": 12,
+              "subspace_bytes_c64": 104,
+              "compression_ratio_vs_2n": 315.0769,
+              "vram_savings_pct": 99.682617
+            },
+            "k_le_2": {
+              "subspace_dim": 79,
+              "shell_dim_ck": 66,
+              "subspace_bytes_c64": 632,
+              "compression_ratio_vs_2n": 51.8481,
+              "vram_savings_pct": 98.071289
+            },
+            "k_le_3": {
+              "subspace_dim": 299,
+              "shell_dim_ck": 220,
+              "subspace_bytes_c64": 2392,
+              "compression_ratio_vs_2n": 13.699,
+              "vram_savings_pct": 92.700195
+            },
+            "k_le_4": {
+              "subspace_dim": 794,
+              "shell_dim_ck": 495,
+              "subspace_bytes_c64": 6352,
+              "compression_ratio_vs_2n": 5.1587,
+              "vram_savings_pct": 80.615234
+            }
+          }
+        },
+        {
+          "n_qubits": 16,
+          "full_hilbert_dim": 65536,
+          "full_bytes_c64": 524288,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 17,
+              "shell_dim_ck": 16,
+              "subspace_bytes_c64": 136,
+              "compression_ratio_vs_2n": 3855.0588,
+              "vram_savings_pct": 99.97406
+            },
+            "k_le_2": {
+              "subspace_dim": 137,
+              "shell_dim_ck": 120,
+              "subspace_bytes_c64": 1096,
+              "compression_ratio_vs_2n": 478.365,
+              "vram_savings_pct": 99.790955
+            },
+            "k_le_3": {
+              "subspace_dim": 697,
+              "shell_dim_ck": 560,
+              "subspace_bytes_c64": 5576,
+              "compression_ratio_vs_2n": 94.0258,
+              "vram_savings_pct": 98.936462
+            },
+            "k_le_4": {
+              "subspace_dim": 2517,
+              "shell_dim_ck": 1820,
+              "subspace_bytes_c64": 20136,
+              "compression_ratio_vs_2n": 26.0373,
+              "vram_savings_pct": 96.159363
+            }
+          }
+        },
+        {
+          "n_qubits": 24,
+          "full_hilbert_dim": 16777216,
+          "full_bytes_c64": 134217728,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 25,
+              "shell_dim_ck": 24,
+              "subspace_bytes_c64": 200,
+              "compression_ratio_vs_2n": 671088.64,
+              "vram_savings_pct": 99.999851
+            },
+            "k_le_2": {
+              "subspace_dim": 301,
+              "shell_dim_ck": 276,
+              "subspace_bytes_c64": 2408,
+              "compression_ratio_vs_2n": 55738.2591,
+              "vram_savings_pct": 99.998206
+            },
+            "k_le_3": {
+              "subspace_dim": 2325,
+              "shell_dim_ck": 2024,
+              "subspace_bytes_c64": 18600,
+              "compression_ratio_vs_2n": 7216.0069,
+              "vram_savings_pct": 99.986142
+            },
+            "k_le_4": {
+              "subspace_dim": 12951,
+              "shell_dim_ck": 10626,
+              "subspace_bytes_c64": 103608,
+              "compression_ratio_vs_2n": 1295.4379,
+              "vram_savings_pct": 99.922806
+            }
+          }
+        },
+        {
+          "n_qubits": 32,
+          "full_hilbert_dim": 4294967296,
+          "full_bytes_c64": 34359738368,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 33,
+              "shell_dim_ck": 32,
+              "subspace_bytes_c64": 264,
+              "compression_ratio_vs_2n": 130150524.1212,
+              "vram_savings_pct": 99.999999
+            },
+            "k_le_2": {
+              "subspace_dim": 529,
+              "shell_dim_ck": 496,
+              "subspace_bytes_c64": 4232,
+              "compression_ratio_vs_2n": 8119030.8053,
+              "vram_savings_pct": 99.999988
+            },
+            "k_le_3": {
+              "subspace_dim": 5489,
+              "shell_dim_ck": 4960,
+              "subspace_bytes_c64": 43912,
+              "compression_ratio_vs_2n": 782468.0809,
+              "vram_savings_pct": 99.999872
+            },
+            "k_le_4": {
+              "subspace_dim": 41449,
+              "shell_dim_ck": 35960,
+              "subspace_bytes_c64": 331592,
+              "compression_ratio_vs_2n": 103620.5287,
+              "vram_savings_pct": 99.999035
+            }
+          }
+        },
+        {
+          "n_qubits": 64,
+          "full_hilbert_dim": 18446744073709551616,
+          "full_bytes_c64": 147573952589676412928,
+          "sectors": {
+            "k_le_1": {
+              "subspace_dim": 65,
+              "shell_dim_ck": 64,
+              "subspace_bytes_c64": 520,
+              "compression_ratio_vs_2n": 2.8379606267245466e+17,
+              "vram_savings_pct": 100.0
+            },
+            "k_le_2": {
+              "subspace_dim": 2081,
+              "shell_dim_ck": 2016,
+              "subspace_bytes_c64": 16648,
+              "compression_ratio_vs_2n": 8864365244454374.0,
+              "vram_savings_pct": 100.0
+            },
+            "k_le_3": {
+              "subspace_dim": 43745,
+              "shell_dim_ck": 41664,
+              "subspace_bytes_c64": 349960,
+              "compression_ratio_vs_2n": 421688057462785.5,
+              "vram_savings_pct": 100.0
+            },
+            "k_le_4": {
+              "subspace_dim": 679121,
+              "shell_dim_ck": 635376,
+              "subspace_bytes_c64": 5432968,
+              "compression_ratio_vs_2n": 27162676568254.48,
+              "vram_savings_pct": 100.0
+            }
+          }
+        }
+      ]
+    },
+    "triton_2048x2048": {
+      "mode": "LIVE_TRITON_GPU",
+      "triton_version": "3.8.0",
+      "fused_ry_k0": {
+        "n_amplitudes": 8388608,
+        "n_iters": 50,
+        "avg_elapsed_ms": 0.5768,
+        "effective_g_amplitudes_per_sec": 14.544
+      },
+      "hilbert_vs_row_major_coalescing": {
+        "grid_side": 2048,
+        "tile_side": 8,
+        "n_elements": 4194304,
+        "array_mb": 16.0,
+        "n_iters": 50,
+        "row_major_ms": 0.2236,
+        "hilbert_2d_ms": 0.1839,
+        "row_major_effective_gb_s": 150.08,
+        "hilbert_2d_effective_gb_s": 182.42,
+        "coalescing_speedup": 1.2155,
+        "max_abs_diff": 5.960464477539063e-08,
+        "bit_exact_parity": true
+      }
+    },
+    "triton_4096x4096": {
+      "mode": "LIVE_TRITON_GPU",
+      "triton_version": "3.8.0",
+      "fused_ry_k0": {
+        "n_amplitudes": 8388608,
+        "n_iters": 30,
+        "avg_elapsed_ms": 0.5778,
+        "effective_g_amplitudes_per_sec": 14.519
+      },
+      "hilbert_vs_row_major_coalescing": {
+        "grid_side": 4096,
+        "tile_side": 8,
+        "n_elements": 16777216,
+        "array_mb": 64.0,
+        "n_iters": 30,
+        "row_major_ms": 1.8568,
+        "hilbert_2d_ms": 1.3885,
+        "row_major_effective_gb_s": 72.28,
+        "hilbert_2d_effective_gb_s": 96.66,
+        "coalescing_speedup": 1.3373,
+        "max_abs_diff": 5.960464477539063e-08,
+        "bit_exact_parity": true
+      }
+    },
+    "t4_capacity_limits": {
+      "hardware": "Colab T4 (16 GB)",
+      "vram_gb": 16.0,
+      "usable_gib": 13.6,
+      "lane_exact_statevector_c64_qubits": 30,
+      "lane_exact_statevector_c128_qubits": 29,
+      "lane_exact_noisy_density_matrix_c64_qubits": 15,
+      "lane_meru_excitation_conserving_c64": {
+        "k_le_2_qubits": 60420,
+        "k_le_3_qubits": 2220,
+        "k_le_4_qubits": 457,
+        "caveat": "Exact ONLY for excitation-conserving Hamiltonians (e.g. XY/transmon leakage)."
+      },
+      "lane_mps_tensornet_area_law_qubits": {
+        "chi_32": 2000,
+        "chi_64": 2000,
+        "chi_128": 2000,
+        "chi_256": 2000
+      },
+      "lane_clifford_stabilizer_qec_qubits": 170896,
+      "lane_hyperq_batched_trajectories_c64": {
+        "patch_12q_concurrent_trajectories": 445644,
+        "patch_16q_concurrent_trajectories": 27852,
+        "patch_20q_concurrent_trajectories": 1740
+      }
+    },
+    "locality_16x16": {
+      "grid_side": 16,
+      "n_qubits": 256,
+      "n_couplers": 480,
+      "row_major_mean_stride": 8.5,
+      "hilbert_mean_stride": 9.9167,
+      "row_major_median_stride": 8.5,
+      "hilbert_median_stride": 1.0,
+      "row_major_unit_stride_frac": 0.5,
+      "hilbert_unit_stride_frac": 0.5312,
+      "row_major_hotspot_segments": 4,
+      "hilbert_hotspot_segments": 1,
+      "row_major_mean_bipartition_cut": 16.0,
+      "hilbert_mean_bipartition_cut": 18.6667,
+      "row_major_max_bipartition_cut": 17,
+      "hilbert_max_bipartition_cut": 30
+    },
+    "t4_pytest": {
+      "rc": 0,
+      "elapsed_s": 8.081,
+      "output": ".............                                                            [100%]\n=============================== warnings summary ===============================\ncudaq/test_meru_hilbert_quantum.py::test_probe_backends_never_fabricates_unavailable_runtimes\n  /usr/local/lib/python3.13/dist-packages/cudaq/__init__.py:282: UserWarning: cudaq-logical is in preview. Its APIs, behavior, and documentation may change substantially in upcoming versions.\n    from . import logical  # noqa: F401\n\ncudaq/test_meru_hilbert_quantum.py::test_probe_backends_never_fabricates_unavailable_runtimes\n  /content/hello_os_t4_work/cudaq/meru_hilbert_quantum.py:663: FutureWarning: The CUDA-Q `sample` and `observe` algorithmic primitives will change in a future release. Existing code may require updates. See https://nvidia.github.io/cuda-quantum/latest/using/migration/upcoming_changes.html for details.\n    import cudaq  # type: ignore\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 2 warnings in 5.30s"
+    }
+  },
+  "total_elapsed_s": 70.205
+}

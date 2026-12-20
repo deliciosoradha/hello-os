@@ -1,0 +1,12 @@
+{
+  "product": "hello-os-hk1-jayah",
+  "base": "hello_os_kernel + hk1_rtl_core",
+  "base_arch": "x86_64",
+  "iterations": 100000,
+  "decisions": 100000,
+  "mismatches": 0,
+  "receipt_chain_ok": true,
+  "receipts_minted": 100000,
+  "wall_seconds": 16.068295064,
+  "events_per_sec": 6223.435629088221
+}

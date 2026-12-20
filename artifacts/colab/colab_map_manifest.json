@@ -1,0 +1,127 @@
+{
+  "schema": "hello-os.colab-map-manifest.v1",
+  "timestamp_utc": "2026-12-20T09:41:41Z",
+  "runtime": {
+    "hostname": "7b347754b110",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "gdstk": "1.0.3",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "is_google_colab": true,
+    "colab_release_tag": "release-colab-external-images_20261217-060052_RC01"
+  },
+  "silicon_gds_verified": {
+    "asap7_hello_soc": {
+      "gds_sha256": "2e7dc0cdbfc366d3d485ae694c08e3a4a2bdd991dedd30d221ac5298656cff37",
+      "gds_bytes": 1332846,
+      "top_cell": "hello_soc",
+      "bbox_um": [
+        20.001,
+        20.001
+      ],
+      "polygon_count": 226249,
+      "active_layers": 25,
+      "metrics": {
+        "fmax_ghz": 1.0136,
+        "die_area_um2": 400.04,
+        "core_area_um2": 249.464,
+        "power_uw": 181.35,
+        "leakage_uw": 0.08,
+        "setup_wns_ps": 1013.45,
+        "setup_tns_ps": 0.0,
+        "drc_errors": 0,
+        "wirelength_um": 1976.0,
+        "vias": 7156
+      }
+    },
+    "gt2n_hello_soc": {
+      "gds_sha256": "fc8321f19e35396360793de56606bd995da0979989e3ed4522492955ad1d4e26",
+      "gds_bytes": 1655750,
+      "top_cell": "hello_soc",
+      "bbox_um": [
+        13.0025,
+        13.0025
+      ],
+      "polygon_count": 346745,
+      "active_layers": 34,
+      "metrics": {
+        "fmax_ghz": 3.0659,
+        "die_area_um2": 169.065,
+        "core_area_um2": 119.968,
+        "power_uw": 369.71,
+        "leakage_uw": 26.076,
+        "setup_wns_ps": 173.83,
+        "setup_tns_ps": 0.0,
+        "drc_errors": 0,
+        "wirelength_um": 1208.0,
+        "vias": 6152
+      }
+    },
+    "asap7_hk1_top": {
+      "gds_sha256": "22fef7f384978c19d1567afe0acd27bb9d752a3b82577655474ee349f98ecadf",
+      "gds_bytes": 2984896,
+      "top_cell": "hk1_top",
+      "bbox_um": [
+        30.968,
+        30.968
+      ],
+      "polygon_count": 658881,
+      "active_layers": 25,
+      "metrics": {
+        "fmax_ghz": 0.5096,
+        "die_area_um2": 959.017,
+        "core_area_um2": 718.823,
+        "power_uw": 408.21,
+        "leakage_uw": 0.218,
+        "setup_wns_ps": 37.57,
+        "setup_tns_ps": 0.0,
+        "drc_errors": 0,
+        "wirelength_um": 5473.0,
+        "vias": 20072
+      }
+    },
+    "gt2n_hk1_top": {
+      "gds_sha256": "f3f74c7f1f9a14bc44f5c0fff3d842d535ff06f88f3ff8cc28a705e530453ce8",
+      "gds_bytes": 6027086,
+      "top_cell": "hk1_top",
+      "bbox_um": [
+        20.5205,
+        20.5205
+      ],
+      "polygon_count": 1057426,
+      "active_layers": 36,
+      "metrics": {
+        "fmax_ghz": 1.3869,
+        "die_area_um2": 421.091,
+        "core_area_um2": 340.623,
+        "power_uw": 1424.14,
+        "leakage_uw": 313.917,
+        "setup_wns_ps": -221.04,
+        "setup_tns_ps": -3520.24,
+        "drc_errors": 0,
+        "wirelength_um": 6865.0,
+        "vias": 38004
+      }
+    }
+  },
+  "meru_hilbert_summary": {
+    "grid_side": 16,
+    "locality_16x16": {
+      "hilbert_median_stride": 1.0,
+      "row_major_median_stride": 8.5,
+      "hilbert_hotspot_segments": 1,
+      "row_major_hotspot_segments": 4
+    }
+  },
+  "outputs": {
+    "hello_os_7nm_vs_2nm_colab_map.png": {
+      "bytes": 2318653,
+      "sha256": "6d2e7b33a857bcbb81ea7bd4cfe74dea9920d27a2d2588ac768a40ed82ef707a"
+    },
+    "hello_os_meru_hilbert_colab_heatmap.png": {
+      "bytes": 246798,
+      "sha256": "4bc07162254b8e703c3742c9d66cbaccb057cf14ea02ae0c0c1a0349c6f2c0ef"
+    }
+  }
+}

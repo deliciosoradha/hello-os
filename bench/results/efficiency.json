@@ -1,0 +1,104 @@
+{
+  "harness": "hello_os_bench",
+  "product": "hello-os-hk1",
+  "base": "hello_os_kernel + hk1_rtl_core",
+  "arch": "x86_64",
+  "cpus": 4,
+  "rtk_blackbox_sums": [
+    1,
+    2147450880,
+    2891812
+  ],
+  "ops": [
+    {
+      "c_core": {
+        "max_us": 7318.531,
+        "mean_us": 0.301,
+        "n": 1000000,
+        "ops_per_sec": 3320771.849657634,
+        "p50_us": 0.168,
+        "p90_us": 0.168,
+        "p99_us": 0.169
+      },
+      "name": "hk1_mod108",
+      "rust_over_c_p50": 0.9166666666666666,
+      "rust_twin": {
+        "max_us": 4593.478,
+        "mean_us": 0.211,
+        "n": 1000000,
+        "ops_per_sec": 4728870.180889972,
+        "p50_us": 0.154,
+        "p90_us": 0.155,
+        "p99_us": 0.155
+      },
+      "units": "calls"
+    },
+    {
+      "c_core": {
+        "max_us": 3384.361,
+        "mean_us": 0.487,
+        "n": 65536,
+        "ops_per_sec": 2051692.6620994047,
+        "p50_us": 0.349,
+        "p90_us": 0.401,
+        "p99_us": 0.468
+      },
+      "name": "hk1_hilbert",
+      "rust_over_c_p50": 0.44126074498567336,
+      "rust_twin": {
+        "max_us": 996.036,
+        "mean_us": 0.202,
+        "n": 65536,
+        "ops_per_sec": 4944885.010070329,
+        "p50_us": 0.154,
+        "p90_us": 0.155,
+        "p99_us": 0.155
+      },
+      "units": "calls"
+    },
+    {
+      "c_core": {
+        "max_us": 1.178,
+        "mean_us": 0.174,
+        "n": 1408,
+        "ops_per_sec": 5741057.121071882,
+        "p50_us": 0.172,
+        "p90_us": 0.174,
+        "p99_us": 0.212
+      },
+      "name": "hk1_rfc_mac",
+      "rust_over_c_p50": 0.8953488372093024,
+      "rust_twin": {
+        "max_us": 0.473,
+        "mean_us": 0.154,
+        "n": 1408,
+        "ops_per_sec": 6467823.953916755,
+        "p50_us": 0.154,
+        "p90_us": 0.155,
+        "p99_us": 0.17
+      },
+      "units": "calls"
+    }
+  ],
+  "jayah_rust_primitives": {
+    "meru_gray_code": {
+      "max_us": 8288.547,
+      "mean_us": 0.361,
+      "n": 1000000,
+      "ops_per_sec": 2769694.0180256614,
+      "p50_us": 0.154,
+      "p90_us": 0.155,
+      "p99_us": 0.155
+    },
+    "sha256_hex": {
+      "max_us": 1173.381,
+      "mean_us": 4.788,
+      "n": 10000,
+      "ops_per_sec": 208840.92555374434,
+      "p50_us": 3.828,
+      "p90_us": 3.962,
+      "p99_us": 4.876
+    }
+  },
+  "method": "nearest-rank percentiles on per-call std::time::Instant deltas (Release build); FFI overhead included; blackbox sums kept to prevent dead-code elimination."
+}

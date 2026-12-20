@@ -1,0 +1,9 @@
+# HK-1 simulation log — 2026-11-03T10:43:46-06:00
+# cmd: iverilog -g2005 -o tb_hk1.vvp rtl/*.v tb/tb_hk1.v && vvp tb_hk1.vvp +dump
+
+mod108: 5002 checks, 0 errors
+rfc: cumulative 6410 checks, 0 errors
+hilbert4: cumulative 6667 checks, 0 errors
+hilbert8: 65536 puntos volcados
+RESULT: PASS (6667 checks)
+tb/tb_hk1.v:224: $finish called at 494443000 (1ps)

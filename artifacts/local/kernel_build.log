@@ -1,0 +1,11 @@
+make[1]: se entra en el directorio '/run/media/deli/891dba9b-3cb0-42cd-96dd-b8f9fe066a0a/workspace/hello-os/kernel'
+rm -f startup.o kernel.o hello_os.elf hello_os.bin hello_os.hex hello_os.map
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O2 -ffreestanding -nostdlib -Wall -Wextra -ffunction-sections -fdata-sections -c startup.s -o startup.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O2 -ffreestanding -nostdlib -Wall -Wextra -ffunction-sections -fdata-sections -c kernel.c -o kernel.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O2 -ffreestanding -nostdlib -Wall -Wextra -ffunction-sections -fdata-sections startup.o kernel.o -T linker.ld -nostdlib -Wl,--gc-sections -Wl,-Map=hello_os.map -o hello_os.elf
+arm-none-eabi-objcopy -O binary hello_os.elf hello_os.bin
+arm-none-eabi-objcopy -O ihex hello_os.elf hello_os.hex
+arm-none-eabi-size hello_os.elf
+   text	   data	    bss	    dec	    hex	filename
+    939	      0	      0	    939	    3ab	hello_os.elf
+make[1]: se sale del directorio '/run/media/deli/891dba9b-3cb0-42cd-96dd-b8f9fe066a0a/workspace/hello-os/kernel'

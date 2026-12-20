@@ -1,0 +1,454 @@
+
+==========================================================================
+resizer report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+resizer report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+resizer report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 179.83
+
+==========================================================================
+resizer report_clock_min_period
+--------------------------------------------------------------------------
+sys_clk period_min = 320.17 fmax = 3123.38
+
+==========================================================================
+resizer report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: wdt_cnt[6]$_DFFE_PN0P_
+          (removal check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+     1    0.00    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.87    0.71  100.71 ^ input146/A (gt2_6t_buf_x1_w31_ulvt)
+     6    0.00    9.26   11.53  112.25 ^ input146/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net145 (net)
+                 10.47    3.47  115.72 ^ place175/A (gt2_6t_buf_x1_w31_ulvt)
+     7    0.01   15.67   21.20  136.91 ^ place175/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net174 (net)
+                 15.76    1.03  137.94 ^ wdt_cnt[6]$_DFFE_PN0P_/RESETN (gt2_6t_dffasync_x1_w13_elvt)
+                                137.94   data arrival time
+
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ wdt_cnt[6]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                          0.00    0.00   library removal time
+                                  0.00   data required time
+-----------------------------------------------------------------------------
+                                  0.00   data required time
+                               -137.94   data arrival time
+-----------------------------------------------------------------------------
+                                137.94   slack (MET)
+
+
+Startpoint: u_uart_rx.rx_sync0$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+Endpoint: u_uart_rx.rx_sync1$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by sys_clk)
+Path Group: sys_clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+     1    0.00    7.43   20.80   20.80 ^ u_uart_rx.rx_sync0$_DFF_PN1_/Q (gt2_6t_dffasync_x1_w13_elvt)
+                                         u_uart_rx.rx_sync0 (net)
+                  7.43    0.54   21.34 ^ u_uart_rx.rx_sync1$_DFF_PN1_/D (gt2_6t_dffasync_x1_w13_elvt)
+                                 21.34   data arrival time
+
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ u_uart_rx.rx_sync1$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                          5.25    5.25   library hold time
+                                  5.25   data required time
+-----------------------------------------------------------------------------
+                                  5.25   data required time
+                                -21.34   data arrival time
+-----------------------------------------------------------------------------
+                                 16.09   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: gpio_r[5]$_DFFE_PN0P_
+          (recovery check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+     1    0.00    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.87    0.71  100.71 ^ input146/A (gt2_6t_buf_x1_w31_ulvt)
+     6    0.00    9.26   11.53  112.25 ^ input146/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net145 (net)
+                 11.67    5.38  117.63 ^ place180/A (gt2_6t_buf_x3_w31_ulvt)
+    34    0.03   11.77   19.49  137.12 ^ place180/Y (gt2_6t_buf_x3_w31_ulvt)
+                                         net179 (net)
+                 80.28   63.67  200.78 ^ gpio_r[5]$_DFFE_PN0P_/RESETN (gt2_6t_dffasync_x1_w13_elvt)
+                                200.78   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                                500.00 ^ gpio_r[5]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                        -15.96  484.04   library recovery time
+                                484.04   data required time
+-----------------------------------------------------------------------------
+                                484.04   data required time
+                               -200.78   data arrival time
+-----------------------------------------------------------------------------
+                                283.26   slack (MET)
+
+
+Startpoint: bus_addr[13] (input port clocked by sys_clk)
+Endpoint: bus_rdata[7] (output port clocked by sys_clk)
+Path Group: sys_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 v input external delay
+     1    0.00    0.00    0.00  100.00 v bus_addr[13] (in)
+                                         bus_addr[13] (net)
+                  1.73    1.41  101.41 v input123/A (gt2_6t_buf_x1_w31_ulvt)
+     6    0.00    5.73    8.87  110.29 v input123/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net122 (net)
+                  6.69    2.67  112.95 v _0629_/A (gt2_6t_or2_x1_w31_ulvt)
+     2    0.00    2.96    9.21  122.16 v _0629_/Y (gt2_6t_or2_x1_w31_ulvt)
+                                         _0123_ (net)
+                  2.96    0.27  122.43 v _0630_/C (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00    7.26    9.61  132.04 ^ _0630_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0124_ (net)
+                  7.27    0.68  132.72 ^ _0631_/C (gt2_6t_nand3_x1_w31_elvt)
+    11    0.00   19.01   21.13  153.84 v _0631_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _0125_ (net)
+                 19.84    5.17  159.01 v _0632_/C (gt2_6t_nor3_x1_w31_elvt)
+     9    0.00   17.20   25.25  184.26 ^ _0632_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0126_ (net)
+                 18.28    5.96  190.23 ^ _1248_/A2 (gt2_6t_ao22_x1_w13_elvt)
+     1    0.00    3.76   17.45  207.68 ^ _1248_/Y (gt2_6t_ao22_x1_w13_elvt)
+                                         _0619_ (net)
+                  3.76    0.17  207.85 ^ _1249_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.48    7.29  215.15 ^ _1249_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         net154 (net)
+                  2.48    0.17  215.32 ^ output155/A (gt2_6t_buf_x1_w31_ulvt)
+     1    0.00    1.01    4.79  220.11 ^ output155/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         bus_rdata[7] (net)
+                  1.01    0.05  220.17 ^ bus_rdata[7] (out)
+                                220.17   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                       -100.00  400.00   output external delay
+                                400.00   data required time
+-----------------------------------------------------------------------------
+                                400.00   data required time
+                               -220.17   data arrival time
+-----------------------------------------------------------------------------
+                                179.83   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rst_n (input port clocked by sys_clk)
+Endpoint: gpio_r[5]$_DFFE_PN0P_
+          (recovery check against rising-edge clock sys_clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 ^ input external delay
+     1    0.00    0.00    0.00  100.00 ^ rst_n (in)
+                                         rst_n (net)
+                  0.87    0.71  100.71 ^ input146/A (gt2_6t_buf_x1_w31_ulvt)
+     6    0.00    9.26   11.53  112.25 ^ input146/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net145 (net)
+                 11.67    5.38  117.63 ^ place180/A (gt2_6t_buf_x3_w31_ulvt)
+    34    0.03   11.77   19.49  137.12 ^ place180/Y (gt2_6t_buf_x3_w31_ulvt)
+                                         net179 (net)
+                 80.28   63.67  200.78 ^ gpio_r[5]$_DFFE_PN0P_/RESETN (gt2_6t_dffasync_x1_w13_elvt)
+                                200.78   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                                500.00 ^ gpio_r[5]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+                        -15.96  484.04   library recovery time
+                                484.04   data required time
+-----------------------------------------------------------------------------
+                                484.04   data required time
+                               -200.78   data arrival time
+-----------------------------------------------------------------------------
+                                283.26   slack (MET)
+
+
+Startpoint: bus_addr[13] (input port clocked by sys_clk)
+Endpoint: bus_rdata[7] (output port clocked by sys_clk)
+Path Group: sys_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock sys_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                        100.00  100.00 v input external delay
+     1    0.00    0.00    0.00  100.00 v bus_addr[13] (in)
+                                         bus_addr[13] (net)
+                  1.73    1.41  101.41 v input123/A (gt2_6t_buf_x1_w31_ulvt)
+     6    0.00    5.73    8.87  110.29 v input123/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net122 (net)
+                  6.69    2.67  112.95 v _0629_/A (gt2_6t_or2_x1_w31_ulvt)
+     2    0.00    2.96    9.21  122.16 v _0629_/Y (gt2_6t_or2_x1_w31_ulvt)
+                                         _0123_ (net)
+                  2.96    0.27  122.43 v _0630_/C (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00    7.26    9.61  132.04 ^ _0630_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0124_ (net)
+                  7.27    0.68  132.72 ^ _0631_/C (gt2_6t_nand3_x1_w31_elvt)
+    11    0.00   19.01   21.13  153.84 v _0631_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _0125_ (net)
+                 19.84    5.17  159.01 v _0632_/C (gt2_6t_nor3_x1_w31_elvt)
+     9    0.00   17.20   25.25  184.26 ^ _0632_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _0126_ (net)
+                 18.28    5.96  190.23 ^ _1248_/A2 (gt2_6t_ao22_x1_w13_elvt)
+     1    0.00    3.76   17.45  207.68 ^ _1248_/Y (gt2_6t_ao22_x1_w13_elvt)
+                                         _0619_ (net)
+                  3.76    0.17  207.85 ^ _1249_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.48    7.29  215.15 ^ _1249_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         net154 (net)
+                  2.48    0.17  215.32 ^ output155/A (gt2_6t_buf_x1_w31_ulvt)
+     1    0.00    1.01    4.79  220.11 ^ output155/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         bus_rdata[7] (net)
+                  1.01    0.05  220.17 ^ bus_rdata[7] (out)
+                                220.17   data arrival time
+
+                  0.00  500.00  500.00   clock sys_clk (rise edge)
+                          0.00  500.00   clock network delay (ideal)
+                          0.00  500.00   clock reconvergence pessimism
+                       -100.00  400.00   output external delay
+                                400.00   data required time
+-----------------------------------------------------------------------------
+                                400.00   data required time
+                               -220.17   data arrival time
+-----------------------------------------------------------------------------
+                                179.83   slack (MET)
+
+
+
+==========================================================================
+resizer report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+resizer max_slew_check_slack
+--------------------------------------------------------------------------
+936.2500610351562
+
+==========================================================================
+resizer max_slew_check_limit
+--------------------------------------------------------------------------
+1000.0
+
+==========================================================================
+resizer max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.9363
+
+==========================================================================
+resizer max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+resizer max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+resizer max_capacitance_check_slack
+--------------------------------------------------------------------------
+0.06799176335334778
+
+==========================================================================
+resizer max_capacitance_check_limit
+--------------------------------------------------------------------------
+0.06853000074625015
+
+==========================================================================
+resizer max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.9921
+
+==========================================================================
+resizer max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+resizer max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+resizer max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+resizer setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+resizer hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+resizer report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_uart_rx.rx_sync1$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+Endpoint: u_uart_rx.clk_cnt[1]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by sys_clk)
+Path Group: sys_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock sys_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ u_uart_rx.rx_sync1$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+  82.98   82.98 v u_uart_rx.rx_sync1$_DFF_PN1_/Q (gt2_6t_dffasync_x1_w13_elvt)
+  96.15  179.13 ^ _1009_/Y (gt2_6t_inv_x1_w13_hvt)
+  40.11  219.23 v _1113_/Y (gt2_6t_oai21_x1_w31_elvt)
+  23.80  243.03 ^ _1173_/Y (gt2_6t_aoi21_x1_w13_elvt)
+   7.66  250.68 v _1175_/Y (gt2_6t_oai21_x1_w31_elvt)
+   0.12  250.80 v u_uart_rx.clk_cnt[1]$_DFFE_PN0P_/D (gt2_6t_dffasync_x1_w13_elvt)
+         250.80   data arrival time
+
+ 500.00  500.00   clock sys_clk (rise edge)
+   0.00  500.00   clock network delay (ideal)
+   0.00  500.00   clock reconvergence pessimism
+         500.00 ^ u_uart_rx.clk_cnt[1]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+ -10.26  489.74   library setup time
+         489.74   data required time
+---------------------------------------------------------
+         489.74   data required time
+        -250.80   data arrival time
+---------------------------------------------------------
+         238.94   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_uart_rx.rx_sync0$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+Endpoint: u_uart_rx.rx_sync1$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by sys_clk)
+Path Group: sys_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock sys_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ u_uart_rx.rx_sync0$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+  20.80   20.80 ^ u_uart_rx.rx_sync0$_DFF_PN1_/Q (gt2_6t_dffasync_x1_w13_elvt)
+   0.54   21.34 ^ u_uart_rx.rx_sync1$_DFF_PN1_/D (gt2_6t_dffasync_x1_w13_elvt)
+          21.34   data arrival time
+
+   0.00    0.00   clock sys_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00   clock reconvergence pessimism
+           0.00 ^ u_uart_rx.rx_sync1$_DFF_PN1_/CLK (gt2_6t_dffasync_x1_w13_elvt)
+   5.25    5.25   library hold time
+           5.25   data required time
+---------------------------------------------------------
+           5.25   data required time
+         -21.34   data arrival time
+---------------------------------------------------------
+          16.09   slack (MET)
+
+
+
+==========================================================================
+resizer critical path target clock latency max path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path target clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path delay
+--------------------------------------------------------------------------
+220.1657
+
+==========================================================================
+resizer critical path slack
+--------------------------------------------------------------------------
+179.8343
+
+==========================================================================
+resizer slack div critical path delay
+--------------------------------------------------------------------------
+81.681343
+
+==========================================================================
+resizer report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.29e-04   4.39e-07   5.24e-06   1.34e-04  81.0%
+Combinational          2.75e-06   9.24e-06   1.96e-05   3.16e-05  19.0%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.32e-04   9.68e-06   2.49e-05   1.66e-04 100.0%
+                          79.2%       5.8%      15.0%

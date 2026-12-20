@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Hello OS v2/v3, HK-1 RTL, our ASAP7 7nm / GT2N 2nm GDSII artifacts, or our CUDA-Q v3 / Triton benchmarks, please cite this work."
+title: "Hello OS v2/v3 & HK-1: Fail-Closed Watchdog SoC, Timing-Closed 7nm ASAP7 & 2nm GT2N GAAFET+BSPDN Silicon, and Live T4 CUDA-Q Benchmarks"
+type: software
+version: "3.0.0"
+date-released: "2026-12-20"
+license-url: "https://github.com/deliciosoradha/hello-os/blob/main/LICENSE"
+repository-code: "https://github.com/deliciosoradha/hello-os"
+url: "https://radhikachain.xyz"
+authors:
+  - family-names: "Padilla"
+    given-names: "Axel"
+    affiliation: "Radhika Chain Research"
+keywords:
+  - "Hello OS"
+  - "HK-1"
+  - "Fail-Closed Hardware Watchdog"
+  - "ARM Cortex-M4"
+  - "Treeseracto Q4"
+  - "OpenROAD"
+  - "ASAP7"
+  - "GT2N"
+  - "2nm GAAFET"
+  - "BSPDN"
+  - "CUDA-Q"
+  - "Hilbert-2D"
+  - "Meru-Pingala"
+  - "Deterministic Agent Containment"
