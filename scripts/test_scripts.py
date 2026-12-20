@@ -1,6 +1,7 @@
 """Unit tests for hello-os repository helper scripts (leak audit, GDS preview, Colab map metrics)."""
 from __future__ import annotations
 
+import ctypes
 import json
 import re
 import shutil
@@ -172,3 +173,60 @@ def test_post_milestone_public_doc_clean() -> None:
     assert INTERNAL_MILESTONE_RX.search(txt) is None
     for label, rx in leak_audit.PATTERNS:
         assert rx.search(txt) is None, f"Leak {label} in {pub_path}"
+
+
+def test_hk1_core_c_depth_clamp_parity(tmp_path: Path) -> None:
+    """Compile hk1_core.c cleanly and verify PHI_Q15 depth>11 clamp & mod108 parity."""
+    gcc_bin = shutil.which("gcc")
+    if not gcc_bin:
+        pytest.skip("gcc not installed")
+
+    jayah_dir = REPO_ROOT / "hk1" / "jayah"
+    src_path = jayah_dir / "hk1_core.c"
+    so_path = tmp_path / "libhk1_core.so"
+    subprocess.run(
+        [
+            gcc_bin,
+            "-O1",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-shared",
+            "-fPIC",
+            f"-I{jayah_dir}",
+            str(src_path),
+            "-o",
+            str(so_path),
+        ],
+        check=True,
+    )
+
+    lib = ctypes.CDLL(str(so_path))
+    lib.hk1_rfc_mac.argtypes = [ctypes.c_uint8, ctypes.c_uint8, ctypes.c_uint8]
+    lib.hk1_rfc_mac.restype = ctypes.c_uint16
+    lib.hk1_mod108.argtypes = [ctypes.c_uint32]
+    lib.hk1_mod108.restype = ctypes.c_uint8
+
+    recip_q15 = (
+        32768, 16384, 10923, 8192, 6554, 5461, 4681, 4096,
+        3641, 3277, 2979, 2731, 2521, 2341, 2185, 2048,
+    )
+    phi_q15 = (32768, 20252, 12516, 7735, 4781, 2955, 1826, 1129, 698, 431, 266, 164)
+
+    for ch in (0, 1, 65, 255):
+        for pos in range(16):
+            val_d11 = lib.hk1_rfc_mac(ch, pos, 11)
+            for depth in range(16):
+                stage1 = ((ch * 432) * recip_q15[pos & 0x0F] + 16384) >> 15
+                d = depth & 0x0F
+                stage2 = (stage1 * phi_q15[11 if d > 11 else d] + 16384) >> 15
+                expected = min(stage2, 65535)
+                got = lib.hk1_rfc_mac(ch, pos, depth)
+                assert got == expected, f"Mismatch ch={ch} pos={pos} depth={depth}: {got} != {expected}"
+                if depth in (11, 12, 13, 14, 15):
+                    assert got == val_d11
+
+    assert lib.hk1_mod108(0) == 1
+    assert lib.hk1_mod108(108) == 1
+    assert lib.hk1_mod108(107) == 0
+    assert lib.hk1_mod108(0xFFFFFFFF) == 0

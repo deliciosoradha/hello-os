@@ -104,6 +104,30 @@ static int verify_rfc(void)
     return bad == 0 ? 0 : 1;
 }
 
+static int verify_rfc_clamp(void)
+{
+    /* Verify RTL `default: phi_q15 = 16'd164;` clamp semantics for depth 11..15. */
+    uint64_t checked = 0, bad = 0;
+    for (int ch = 0; ch < 256; ch++) {
+        for (int pos = 0; pos < 16; pos++) {
+            uint16_t ref = hk1_rfc_mac((uint8_t)ch, (uint8_t)pos, 11u);
+            for (int depth = 11; depth <= 15; depth++) {
+                uint16_t got = hk1_rfc_mac((uint8_t)ch, (uint8_t)pos, (uint8_t)depth);
+                checked++;
+                if (got != ref) {
+                    if (bad < 10)
+                        fprintf(stderr, "rfc_clamp: FAIL ch=%d pos=%d depth=%d expected=%u got=%u\n",
+                                ch, pos, depth, ref, got);
+                    bad++;
+                }
+            }
+        }
+    }
+    printf("rfc_clamp: %llu vectors (depth=11..15), %llu failures\n",
+           (unsigned long long)checked, (unsigned long long)bad);
+    return bad == 0 ? 0 : 1;
+}
+
 static int verify_hilbert4(void)
 {
     /* Independent bijection check over the full 16x16 order-4 cell space:
@@ -132,6 +156,7 @@ int main(void)
     rc |= verify_hilbert();
     rc |= verify_hilbert4();
     rc |= verify_rfc();
+    rc |= verify_rfc_clamp();
     printf("PARITY: %s\n", rc == 0 ? "PASS" : "FAIL");
     return rc;
 }

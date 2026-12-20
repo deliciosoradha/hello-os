@@ -63,7 +63,8 @@ uint16_t hk1_rfc_mac(uint8_t ch, uint8_t pos, uint8_t depth)
 {
     uint32_t stage1 = ((uint32_t)ch * 432u) * RECIP_Q15[pos & 0x0Fu];
     stage1 = (stage1 + 16384u) >> 15;
-    uint32_t stage2 = stage1 * PHI_Q15[depth & 0x0Fu];
+    uint8_t d = depth & 0x0Fu;
+    uint32_t stage2 = stage1 * PHI_Q15[d > 11u ? 11u : d];
     stage2 = (stage2 + 16384u) >> 15;
     /* `rfc_mac.v`: if (stage2 > 32'd65535) value = 16'd65535; else value = stage2[15:0]; */
     if (stage2 > 65535u) {

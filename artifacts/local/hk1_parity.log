@@ -19,5 +19,6 @@ mod108: 8000 nonces, 0 failures
 hilbert8: 65536 vectors, 0 failures
 hilbert4: bijection failures=0
 rfc: 1408 vectors, 0 failures
+rfc_clamp: 20480 vectors (depth=11..15), 0 failures
 PARITY: PASS
 make[1]: se sale del directorio '/run/media/deli/891dba9b-3cb0-42cd-96dd-b8f9fe066a0a/workspace/hello-os/hk1'
