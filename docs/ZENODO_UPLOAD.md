@@ -2,21 +2,21 @@
 
 ## 1. Deposit Archive Summary
 
-No `ZENODO_TOKEN` credential is provisioned in this environment, so automated API publishing is intentionally omitted. A reproducible deposit package was generated from clean repository `HEAD` (`cefdd26c402eff702f0acda51d3ab3b92f75255c`) via `git archive` and verified with `unzip -tq`.
+No `ZENODO_TOKEN` credential is provisioned in this environment, so automated API publishing is intentionally omitted. A reproducible deposit package was generated from clean repository `HEAD` (`daf7fa5025d0dfdf642e8ce3a66fabe3a410acf4`) via `git archive` and verified with `unzip -tq`.
 
 | Property | Value |
 |---|---|
 | **Archive Path** | `artifacts/zenodo_deposit_hello_os_v2.zip` *(ignored by Git via `.gitignore`)* |
-| **Source Commit (`HEAD`)** | `cefdd26c402eff702f0acda51d3ab3b92f75255c` |
-| **Exact Byte Size** | `15463421` bytes (~14.75 MiB) |
-| **SHA-256 Checksum** | `18a0d3ede71058d35c7d053a75c67361f51f911704bd5cb72a3b3a894bb75e25` |
+| **Source Commit (`HEAD`)** | `daf7fa5025d0dfdf642e8ce3a66fabe3a410acf4` |
+| **Exact Byte Size** | `15467012` bytes (~14.75 MiB) |
+| **SHA-256 Checksum** | `b353a5da61d395d5dde3b82627b8e987f785f82a1ec46325b3119dae923e7196` |
 | **Integrity Check** | `unzip -tq artifacts/zenodo_deposit_hello_os_v2.zip` (exit code `0`) |
 
 To verify the archive locally before uploading:
 
 ```bash
 sha256sum artifacts/zenodo_deposit_hello_os_v2.zip
-# Expected: 18a0d3ede71058d35c7d053a75c67361f51f911704bd5cb72a3b3a894bb75e25
+# Expected: b353a5da61d395d5dde3b82627b8e987f785f82a1ec46325b3119dae923e7196
 unzip -tq artifacts/zenodo_deposit_hello_os_v2.zip
 ```
 
