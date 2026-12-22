@@ -1,0 +1,4 @@
+design,pdk,fmax_ghz,die_um2,power_uw,drc,lec
+hello_soc,GT2N,3.066,169.1,369.7,0,PASS
+hello_soc,ASAP7,1.014,,,0,PASS
+hk1_top,GT2N,1.387,,,0,PASS
